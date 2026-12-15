@@ -31,6 +31,10 @@
   // ลิงก์เว็บแอปจาก Apps Script (ลงท้ายด้วย /exec)
   const APP_URL = 'https://script.google.com/macros/s/AKfycbxIAVbYuewxDqp4SX7jZcXRM9RiCiCzJW6nC0cwi0Eo9romJ1wxlkAl84BUhlp1XURtEA/exec';
 
+  // เปิดจากแชท LINE: บังคับเปิดในเบราว์เซอร์ของเครื่อง (เบราว์เซอร์ในแอป LINE ล้างการเข้าสู่ระบบทุกครั้ง)
+  if (/\bLine\//i.test(navigator.userAgent) && !/openExternalBrowser=1/.test(location.search)) {
+    location.replace(location.pathname + (location.search ? location.search + '&' : '?') + 'openExternalBrowser=1');
+  }
   const f = document.createElement('iframe');
   f.src = APP_URL;
   f.allow = 'geolocation *; camera *; clipboard-write *';
