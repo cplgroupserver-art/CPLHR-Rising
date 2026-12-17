@@ -51,6 +51,7 @@
     try {
       if (d.op === 'set' && typeof d.token === 'string' && d.token.length < 100) localStorage.setItem(KEY, d.token);
       else if (d.op === 'del') localStorage.removeItem(KEY);
+      else if (d.op === 'badge') { const n = Math.max(0, Math.min(999, Number(d.n) || 0)); if (navigator.setAppBadge) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}); }
       else if (d.op === 'get') e.source.postMessage({ cplhr: 1, op: 'token', token: localStorage.getItem(KEY) }, e.origin);
     } catch(err) {}
   });
